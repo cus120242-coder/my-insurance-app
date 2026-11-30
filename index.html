@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png" />
   <meta name="theme-color" content="#3b5bff" />
   <meta name="color-scheme" content="light" />
-  <script src="theme.js?v=42"></script>
+  <script src="theme.js?v=43"></script>
   <meta name="apple-mobile-web-app-title" content="내 보험" />
-  <link rel="stylesheet" href="styles.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=43" />
 </head>
 <body>
   <!-- 지우기·수정 전 비밀번호 -->
@@ -259,7 +259,7 @@
         <ul>
           <li>보험·가족·파일은 <b>이 기기 안에만</b> 저장돼요. 다른 사람이 같은 링크를 열어도 안 보여요.</li>
           <li>이 앱은 <b>인터넷으로 아무것도 보내지 않아요.</b> (보안 울타리로 막아뒀어요)</li>
-          <li>다른 기기로 옮기려면 ⚙️ 설정 → <b>백업 파일 받기</b> → 새 기기에서 <b>백업 불러오기</b>.</li>
+          <li>다른 기기로 옮기려면 ⚙️ 설정 → <b>백업 파일 받기</b> → 새 기기에서 <b>백업 불러오기</b>.<br /><small>백업 파일 이름에 번호가 붙어요 (우리가족-보험-001…). <b>번호가 클수록 최신</b>이에요.</small></li>
           <li>회사 등 함께 쓰는 컴퓨터라면 다 쓴 뒤 ⚙️ 설정 → <b>전부 지우기</b> 또는 🔒 잠금을 켜세요.</li>
         </ul>
       </div>
@@ -305,6 +305,7 @@
           <label class="btn ghost filebtn">📥 백업 불러오기<input type="file" id="importData" accept=".json" hidden /></label>
           <button class="btn danger" id="clearData">🗑️ 전부 지우기</button>
         </div>
+        <p class="hint" id="fileNoInfo"></p>
       </div>
       <p class="disclaimer">※ 이 앱의 금액은 "예상치"예요. 실제 지급 여부와 금액은 보험사 심사와 약관에 따라 달라질 수 있어요.</p>
     </section>
@@ -312,11 +313,11 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="kcd.js?v=42"></script>
-  <script src="engine.js?v=42"></script>
-  <script src="sample-data.js?v=42"></script>
-  <script src="templates.js?v=42"></script>
-  <script src="avatars.js?v=42"></script>
-  <script src="app.js?v=42"></script>
+  <script src="kcd.js?v=43"></script>
+  <script src="engine.js?v=43"></script>
+  <script src="sample-data.js?v=43"></script>
+  <script src="templates.js?v=43"></script>
+  <script src="avatars.js?v=43"></script>
+  <script src="app.js?v=43"></script>
 </body>
 </html>

@@ -775,14 +775,28 @@ $("#saveSettings").addEventListener("click", () => {
   store.set("settings", { key: $("#sKey").value.trim(), model: $("#sModel").value.trim() || "gemini-2.5-flash" });
   toast("설정을 저장했어요");
 });
+// 백업 파일 번호: 받을 때마다 1씩 올라가요. 불러온 파일 번호도 기억해서 이어 붙여요 (어느 파일이 최신인지 헷갈리지 않게)
+const fileNoInfo = () => {
+  const last = store.get("fileNo", null);
+  const el = $("#fileNoInfo");
+  if (el) el.textContent = last && last.no ? `📌 마지막 백업 파일: ${last.no}번 (${last.at || ""}) · 다음에 받으면 ${last.no + 1}번이에요` : "📌 아직 번호 붙은 백업 파일이 없어요. 받으면 1번부터 붙어요.";
+};
+fileNoInfo();
 $("#exportData").addEventListener("click", () => {
+  const now = new Date();
+  const p2 = (n) => String(n).padStart(2, "0");
+  const day = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
+  const no = ((store.get("fileNo", null) || {}).no || 0) + 1;
   // 가족 명단도 같이 담아요 (예전 파일처럼 보험만 있는 배열도 불러올 수 있어요)
-  const data = { app: "내 보험 한눈에", version: 2, family: members(), avatars, policies, claims };
+  const data = { app: "내 보험 한눈에", version: 2, fileNo: no, savedAt: `${day} ${p2(now.getHours())}:${p2(now.getMinutes())}`, family: members(), avatars, policies, claims };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "내보험-백업.json";
+  a.download = `우리가족-보험-${String(no).padStart(3, "0")}-${day.replaceAll("-", "")}.json`;
   a.click();
+  store.set("fileNo", { no, at: data.savedAt });
+  fileNoInfo();
+  toast(`${no}번 백업 파일을 받았어요`);
 });
 $("#importData").addEventListener("change", async (e) => {
   if (!(await askEditPin())) { e.target.value = ""; return; }
@@ -790,6 +804,11 @@ $("#importData").addEventListener("change", async (e) => {
     const data = JSON.parse(await e.target.files[0].text());
     const list = Array.isArray(data) ? data : data && Array.isArray(data.policies) ? data.policies : null;
     if (!list) throw new Error();
+    // 마지막 파일보다 예전 번호면 한 번 더 물어봐요
+    const last = (store.get("fileNo", null) || {}).no || 0;
+    const no = Number(data.fileNo) || 0;
+    if (no && no < last && !confirm(`이 파일은 ${no}번이에요. 마지막 파일(${last}번)보다 예전 거예요. 그래도 불러올까요?`)) { e.target.value = ""; return; }
+    if (!no && last && !confirm(`이 파일에는 번호가 없어요 (번호 붙이기 전의 예전 파일일 수 있어요). 그래도 불러올까요?`)) { e.target.value = ""; return; }
     // 불러온 파일의 이름대로 해요. 같은 보험의 주인 이름이 바뀌면 예전 이름 카드는 빈 카드로 남기지 않아요
     const renamed = {}; // 예전 이름 → 파일의 이름
     for (const p of list) {
@@ -841,7 +860,8 @@ $("#importData").addEventListener("change", async (e) => {
       pol.docs = { ...(pol.docs || {}), [kind]: f.name };
       fileCount++;
     }
-    save(); toast(`새로 ${added}개, 바뀐 것 ${updated}개를 합쳤어요` + (fileCount ? ` · 원본 파일 ${fileCount}개 저장` : "")); showTab("home");
+    if (no > last) { store.set("fileNo", { no, at: String(data.savedAt || "") }); fileNoInfo(); }
+    save(); toast((no ? `${no}번 파일 · ` : "") + `새로 ${added}개, 바뀐 것 ${updated}개를 합쳤어요` + (fileCount ? ` · 원본 파일 ${fileCount}개 저장` : "")); showTab("home");
   } catch { toast("백업 파일이 아닌 것 같아요"); }
   e.target.value = "";
 });

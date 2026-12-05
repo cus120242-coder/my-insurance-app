@@ -392,7 +392,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 :root[data-theme="dark"] .tag.fire, :root[data-theme="dark"] .tag.money { background: #3A1E1B; color: #FFB4A8; }
 .box.warn { background: #FFEFB0; }
 :root[data-theme="dark"] .box.warn { background: #33290F; }
-@media (max-width: 380px) { .top { padding-right: 20px; } .top::after { display: none; } }
+@media (max-width: 420px) { .top { padding-right: 76px; } .top::after { width: 50px; height: 50px; margin-top: -25px; right: 14px; font-size: 14px; } }
 /* 점검(hallmark audit) 뒤 고친 것: 키보드 테두리, 움직임 줄이기, 가로 넘침, 제목 줄바꿈, 남색 위 글씨는 종이색 */
 :root { --on-brand: #FFFDF5; --ok: #157A3E; --no: #B3261E; --warn: #8A5A00; }
 :root[data-theme="dark"] { --on-brand: #121620; --ok: #5FD08A; --no: #FF8A80; --warn: #F2B544; }

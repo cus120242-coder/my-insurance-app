@@ -7,7 +7,7 @@
     var m = document.querySelector('meta[name="color-scheme"]');
     if (m) m.content = isDark ? "dark" : "light";
     var t = document.querySelector('meta[name="theme-color"]');
-    if (t) t.content = isDark ? "#0f1115" : "#3b5bff";
+    if (t) t.content = isDark ? "#121620" : "#1E2F57";
   };
   window.applyTheme(dark);
 })();

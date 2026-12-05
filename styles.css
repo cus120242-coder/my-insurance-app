@@ -358,3 +358,53 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .lock.guard { background: rgba(0,0,0,.45); z-index: 60; }
 .lock.guard .lockbox { background: var(--card, #fff); }
 #pinWhen .switch { margin: 8px 0; }
+
+/* ===== 보험 수첩 테마 (2026-12, /디자인): 노란 수첩 종이 + 남색 글씨 + 빨간 도장 =====
+   색: 수첩 노랑 #FFF6D2, 종이 #FFFDF5, 남색 잉크 #1E2F57, 흐린 글씨 #5B6275, 도장 빨강 #C9302C
+   한 가지만 눈에 띄게: 맨 위 남색 표지의 빨간 "보장" 도장. 나머지는 조용히. */
+:root {
+  --bg: #FFF6D2; --card: #FFFDF5; --text: #1E2F57; --muted: #5B6275; --line: #EADBA6;
+  --brand: #1E2F57; --brand-2: #1E2F57; --brand-soft: #E7ECF6;
+  --field: #FFF9E4; --shadow: 0 1px 0 #EADBA6;
+  --hot: #1E2F57; --stamp: #C9302C;
+}
+:root[data-theme="dark"] {
+  --bg: #121620; --card: #1B2130; --text: #F3EBD2; --muted: #B4AE9C; --line: #2C3447;
+  --brand: #A9BDF0; --brand-2: #A9BDF0; --brand-soft: #243050; --field: #20283A;
+  --hot: #A9BDF0; --stamp: #E0473F; --shadow: none;
+}
+.top { position: relative; overflow: hidden; background: #1E2F57; box-shadow: none; border-radius: 18px; padding-right: 96px; }
+:root[data-theme="dark"] .top { background: #24375F; }
+.top::after { content: "보장"; position: absolute; right: 18px; top: 50%; width: 62px; height: 62px; margin-top: -31px; border: 3px solid var(--stamp); border-radius: 50%;
+  display: grid; place-items: center; color: var(--stamp); background: rgba(255,253,245,.96); font-weight: 800; font-size: 17px; letter-spacing: .02em; transform: rotate(-12deg); box-shadow: inset 0 0 0 2px rgba(255,253,245,.96), inset 0 0 0 4px var(--stamp); pointer-events: none; }
+.top .logo { background: rgba(255,255,255,.14); }
+.total { background: #1E2F57; box-shadow: none; border-radius: 18px; }
+:root[data-theme="dark"] .total { background: #24375F; }
+.btn.big { background: #1E2F57; box-shadow: none; }
+:root[data-theme="dark"] .btn.big:not(.ghost) { background: #A9BDF0; color: #121620; }
+.btn.big.ghost { background: var(--brand-soft); color: var(--brand); }
+.panel, .policy, .result, .stat, .fam { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.policy { border-left: 4px solid var(--brand); }
+.tag.life { background: #E7ECF6; color: #2B3F7A; }
+.tag.fire { background: #FCE6DF; color: #9E2F1C; }
+.tag.money { background: #FCE6DF; color: #9E2F1C; }
+:root[data-theme="dark"] .tag.life { background: #243050; color: #C3D1F5; }
+:root[data-theme="dark"] .tag.fire, :root[data-theme="dark"] .tag.money { background: #3A1E1B; color: #FFB4A8; }
+.box.warn { background: #FFEFB0; }
+:root[data-theme="dark"] .box.warn { background: #33290F; }
+@media (max-width: 380px) { .top { padding-right: 20px; } .top::after { display: none; } }
+/* 점검(hallmark audit) 뒤 고친 것: 키보드 테두리, 움직임 줄이기, 가로 넘침, 제목 줄바꿈, 남색 위 글씨는 종이색 */
+:root { --on-brand: #FFFDF5; --ok: #157A3E; --no: #B3261E; --warn: #8A5A00; }
+:root[data-theme="dark"] { --on-brand: #121620; --ok: #5FD08A; --no: #FF8A80; --warn: #F2B544; }
+html, body { overflow-x: clip; }
+h1, h2 { text-wrap: balance; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, label:focus-within > input[type="file"] + *, [tabindex]:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; transition: none; }
+.top, .total { color: #FFFDF5; }
+.btn, .kind.active { color: var(--on-brand); }
+.btn.ghost, .btn.danger, .btn.big.ghost, .btn.editbtn { color: var(--brand); }
+.btn.danger { color: #9E2F1C; }
+:root[data-theme="dark"] .btn.danger { color: #FFB4A8; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+/* 마무리(unslop): 한글 줄바꿈은 낱말 단위, 금액 숫자는 자릿수 맞춤 */
+body { word-break: keep-all; overflow-wrap: anywhere; }
+.covs td.amt, .stat .v, .total .v, .fam .sum, .result .amount { font-variant-numeric: tabular-nums; }

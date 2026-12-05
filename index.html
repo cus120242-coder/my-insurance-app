@@ -8,11 +8,11 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="apple-touch-icon" href="icons/icon-180.png" />
-  <meta name="theme-color" content="#3b5bff" />
+  <meta name="theme-color" content="#1E2F57" />
   <meta name="color-scheme" content="light" />
-  <script src="theme.js?v=43"></script>
+  <script src="theme.js?v=45"></script>
   <meta name="apple-mobile-web-app-title" content="내 보험" />
-  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="styles.css?v=45" />
 </head>
 <body>
   <!-- 지우기·수정 전 비밀번호 -->
@@ -149,7 +149,7 @@
       <div class="panel tpl">
         <h2>📚 새 보험 빠르게 입력하기 (선택)</h2>
         <p class="hint">새로 등록할 보험이 아래 상품이면, 증권의 <b>구좌 수</b>만 넣으면 보장이 자동으로 채워져요.<br />이미 등록한 보험은 여기가 아니라 <b>📋 내 보험</b> 탭에 있어요.</p>
-        <select id="tplSelect"><option value="">— 해당 없음 (아래 ①로) —</option></select>
+        <select id="tplSelect"><option value="">해당 없음 (아래 ①로)</option></select>
         <div id="tplUnits"></div>
         <button class="btn" id="tplApply">📚 이 약관으로 채우기</button>
       </div>
@@ -157,8 +157,8 @@
       <div class="panel">
         <h2>① 증권과 약관 올리기</h2>
         <div class="docguide">
-          <div><b>📄 보험증권</b><br />뭘, 얼마짜리로 가입했는지<br /><small>금액 · 가입일 · 만기일</small></div>
-          <div><b>📘 약관</b><br />언제 주고 언제 안 주는지<br /><small>질병코드 · 면책 · 감액</small></div>
+          <div><b>📄 보험증권</b><br />뭘, 얼마짜리로 가입했는지<br /><small>금액, 가입일, 만기일</small></div>
+          <div><b>📘 약관</b><br />언제 주고 언제 안 주는지<br /><small>질병코드, 면책, 감액</small></div>
         </div>
         <label>📄 보험증권 <b>(꼭 올려주세요)</b>
           <input type="file" id="docPolicy" accept="application/pdf,image/*" />
@@ -313,11 +313,11 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="kcd.js?v=43"></script>
-  <script src="engine.js?v=43"></script>
-  <script src="sample-data.js?v=43"></script>
-  <script src="templates.js?v=43"></script>
-  <script src="avatars.js?v=43"></script>
-  <script src="app.js?v=43"></script>
+  <script src="kcd.js?v=45"></script>
+  <script src="engine.js?v=45"></script>
+  <script src="sample-data.js?v=45"></script>
+  <script src="templates.js?v=45"></script>
+  <script src="avatars.js?v=45"></script>
+  <script src="app.js?v=45"></script>
 </body>
 </html>

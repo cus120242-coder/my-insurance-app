@@ -281,7 +281,7 @@ $("#memberTools").addEventListener("click", async (e) => {
   if (e.target.closest("[data-pickface]")) {
     const old = $("#facePicker");
     if (old) return old.remove();
-    $("#memberTools").insertAdjacentHTML("beforeend", `<div id="facePicker" class="facepicker">${AVATAR_CHOICES.map((f) => `<button data-face="${f}" class="${avatarOf(m) === f ? "active" : ""}" title="${AVATARS[f].label}">${AVATARS[f].svg}</button>`).join("")}<button data-face="" class="auto">처음대로</button></div>`);
+    $("#memberTools").insertAdjacentHTML("beforeend", `<div id="facePicker" class="facepicker">${AVATAR_CHOICES.map((f) => `<button data-face="${f}" class="${avatarOf(m) === f ? "active" : ""}" title="${AVATARS[f].label}" aria-label="${AVATARS[f].label}">${AVATARS[f].svg}</button>`).join("")}<button data-face="" class="auto">처음대로</button></div>`);
   }
   const f = e.target.closest("[data-face]");
   if (f) {

@@ -408,3 +408,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* 마무리(unslop): 한글 줄바꿈은 낱말 단위, 금액 숫자는 자릿수 맞춤 */
 body { word-break: keep-all; overflow-wrap: anywhere; }
 .covs td.amt, .stat .v, .total .v, .fam .sum, .result .amount { font-variant-numeric: tabular-nums; }
+/* 캐릭터 다시 그림(2026-12): 도장 스티커 모양이라 그림자 대신 그대로 */
+.fam .face { filter: none; }
